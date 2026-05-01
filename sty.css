@@ -1,0 +1,325 @@
+/* Контейнер для дождя */
+.music-rain {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Чтобы ноты не мешали нажимать на кнопки */
+    z-index: -1; /* Уводим на задний план */
+    overflow: hidden;
+    background: #f9f9f9; /* Основной фон сайта */
+}
+
+/* Общие стили для каждой ноты */
+.note {
+    position: absolute;
+    top: -50px;
+    font-size: 2rem;
+    color: rgba(44, 62, 80, 0.1); /* Полупрозрачный цвет, чтобы не отвлекать */
+    animation: fall linear infinite;
+}
+
+/* Анимация падения */
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* Раскидываем ноты по горизонтали и задаем разную скорость */
+.note:nth-child(1) { left: 10%; animation-duration: 5s; }
+.note:nth-child(2) { left: 25%; animation-duration: 7s; animation-delay: 1s; }
+.note:nth-child(3) { left: 40%; animation-duration: 6s; animation-delay: 3s; }
+.note:nth-child(4) { left: 55%; animation-duration: 8s; animation-delay: 0.5s; }
+.note:nth-child(5) { left: 70%; animation-duration: 5.5s; animation-delay: 2s; }
+.note:nth-child(6) { left: 85%; animation-duration: 9s; animation-delay: 4s; }
+.note:nth-child(7) { left: 95%; animation-duration: 7.5s; }
+
+/* Обновленные стили для каждой ноты */
+.note {
+    position: absolute;
+    top: -100px; /* Увеличили запас сверху, так как ноты стали больше */
+    font-size: 5rem; /* Сделали их крупнее (было 2rem) */
+
+    /* Делаем их розовыми с разной прозрачностью для объема */
+    color: rgba(255, 105, 180, 0.3);
+
+    /* Добавляем небольшое свечение */
+    text-shadow: 0 0 10px rgba(255, 182, 193, 0.5);
+
+    animation: fall linear infinite;
+    user-select: none; /* Чтобы ноты нельзя было случайно выделить мышкой */
+}
+
+/* Можно задать разным нотам разные оттенки розового для интереса */
+.note:nth-child(odd) {
+    color: rgba(255, 20, 147, 0.2); /* Глубокий розовый */
+}
+
+.note:nth-child(even) {
+    color: rgba(255, 182, 193, 0.4); /* Светло-розовый */
+}
+
+/* Анимация падения остается прежней, но добавим чуть больше хаоса в размеры */
+.note:nth-child(2) { font-size: 6rem; left: 25%; animation-duration: 10s; }
+.note:nth-child(4) { font-size: 4rem; left: 55%; animation-duration: 12s; }
+
+
+/* Основной шрифт для всего сайта */
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #fffafb; /* Очень легкий розовый оттенок фона */
+}
+
+header {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+
+    /* Отсоединяем от краев */
+    position: relative; /* Вместо sticky или fixed */
+    margin: 20px auto;  /* Добавляем отступ сверху 20px и центрируем */
+    width: 95%;         /* Делаем чуть уже экрана, чтобы были зазоры по бокам */
+
+    padding: 15px 25px;
+    border: 1px solid rgba(255, 105, 180, 0.2);
+    border-radius: 50px; /* Закругляем края, чтобы шапка смотрелась как "парящий" остров */
+
+    z-index: 1000;
+    box-shadow: 0 5px 20px rgba(255, 105, 180, 0.1);
+}
+
+/* На мобилках можно сделать чуть меньше отступ */
+@media (max-width: 768px) {
+    header {
+        margin: 10px auto;
+        width: 90%;
+    }
+}
+
+
+/* Логотип или название школы */
+header h1 {
+    font-family: 'Marck Script', cursive;
+    color: #d63384; /* Глубокий розовый */
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    gap: 30px;
+    margin: 20px; — внешний отступ
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #555;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #ff69b4; /* Розовый при наведении */
+    text-shadow: 0 0 5px rgba(255, 105, 180, 0.3);
+}
+
+header {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 10px 20px;
+    border-bottom: 1px solid rgba(255, 105, 180, 0.2);
+}
+
+
+/* Уменьшаем логотип */
+.logo img {
+    width: 100px;      /* Маленькая ширина */
+    height: auto;     /* Сохраняем пропорции */
+    display: block;
+}
+
+/* Навигацию (nav) делаем гибкой, чтобы логотип был слева */
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* Все элементы внутри nav прижаты к левому краю */
+    gap: 30px;                   /* Расстояние между лого и списком меню */
+}
+
+/* Список меню остается как был, просто стоит справа от логотипа */
+nav ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 20px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+/* Контейнер для карточек */
+.container_carts {
+    display: flex;
+    justify-content: center; /* Центрируем карточки */
+    gap: 30px;               /* Расстояние между ними */
+    padding: 50px 20px;
+    flex-wrap: wrap;         /* Чтобы на маленьких экранах они переносились */
+}
+
+/* Общий стиль для всех карточек (cart-1, cart-2, cart-3) */
+[class^="cart-"] {
+    background: rgba(255, 255, 255, 0.7); /* Полупрозрачный фон под стиль шапки */
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 105, 180, 0.2); /* Розовая рамка */
+    border-radius: 20px;
+    padding: 20px;
+    width: 300px;            /* Фиксированная ширина карточки */
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(255, 105, 180, 0.1); /* Мягкое розовое свечение */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Эффект при наведении */
+[class^="cart-"]:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(255, 105, 180, 0.3);
+}
+
+/* Стили для фото внутри карточек */
+[class^="foto_"] {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;       /* Чтобы фото не сплющивалось */
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+
+.foto_3 {
+    object-position: top; /* Картинка прижмется к верхнему краю, а низ обрежется */
+}
+
+
+/* 1. ПОДКЛЮЧЕНИЕ ШРИФТОВ (Если еще не добавил в HTML) */
+@import url('https://googleapis.com');
+
+/* 2. ОБЩИЕ СТИЛИ СЕКЦИЙ */
+.section-block, .contact-section {
+    padding: 80px 20px;
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.container, .contact-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* ЗАГОЛОВКИ (Как в навигации) */
+h2 {
+    font-family: 'Marck Script', cursive;
+    font-size: 3.5rem;
+    color: #d63384; /* Глубокий розовый */
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+}
+
+/* ТЕКСТ "О НАС" */
+p {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #444;
+}
+
+strong {
+    color: #ff69b4;
+}
+
+/* 3. УРОКИ (ТЕКСТОВЫЕ КАРТОЧКИ) */
+.lesson-item {
+    background: rgba(255, 255, 255, 0.7); /* Стеклянный эффект */
+    backdrop-filter: blur(5px);
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    border-left: 6px solid #ff69b4;
+    text-align: left;
+    transition: 0.3s ease;
+    box-shadow: 0 5px 15px rgba(255, 105, 180, 0.1);
+}
+
+.lesson-item:hover {
+    transform: translateX(10px);
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 8px 20px rgba(255, 105, 180, 0.2);
+}
+
+.lesson-item h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    color: #d63384;
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.lesson-item h3 span {
+    font-size: 1.8rem;
+    color: #ff69b4;
+    opacity: 0.7;
+}
+
+/* 4. КОНТАКТЫ */
+.contact-section {
+    background: rgba(255, 105, 180, 0.05); /* Очень нежный розовый фон */
+}
+
+.contact-grid {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+}
+
+.contact-info p {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.contact-info strong {
+    display: block;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #ff69b4;
+}
+
+/* 5. МОБИЛЬНАЯ АДАПТАЦИЯ (Для телефонов) */
+@media (max-width: 768px) {
+    h2 {
+        font-size: 2.5rem;
+    }
+
+    .lesson-item {
+        padding: 20px;
+    }
+
+    .lesson-item:hover {
+        transform: none; /* Убираем сдвиг на мобильных для удобства */
+    }
+
+    .contact-info p {
+        font-size: 1.1rem;
+    }
+}
+
